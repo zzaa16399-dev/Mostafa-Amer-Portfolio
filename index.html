@@ -226,6 +226,39 @@ z-index:10000;
 .nav.right{right:20px;}
 
 .nav:hover{color:#d4af37;}
+
+/* PREVIOUS WORKS carousel */
+.works-carousel{
+  overflow:hidden;
+  padding:20px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.works-track{
+  display:flex;
+  gap:20px;
+  width:max-content;
+  animation:works-scroll 30s linear infinite;
+}
+.works-carousel:hover .works-track{animation-play-state:paused;}
+.works-track img{
+  width:200px;
+  height:200px;
+  flex:none;
+  object-fit:cover;
+  border-radius:14px;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.4);
+  transition:transform 0.3s;
+}
+.works-track img:hover{transform:scale(1.05);}
+@keyframes works-scroll{
+  from{transform:translateX(0);}
+  to{transform:translateX(calc(-50% - 10px));}
+}
+@media (max-width:600px){
+  .works-track img{width:140px;height:140px;}
+}
 </style>
 </head>
 
@@ -327,11 +360,22 @@ z-index:10000;
 <section class="results">
 <h2>PREVIOUS WORKS</h2>
 
-<div class="cover-card" onclick="openGallery()">
-  <img src="unnamed 1.jpg" alt="Previous Works Cover">
-  <div class="cover-overlay">
-    <h3>View Previous Works</h3>
-    <p>Click to browse all projects →</p>
+<div class="works-carousel">
+  <div class="works-track">
+    <img src="photo_2026-12-04_02-45-19.jpg" alt="هدنا" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-20.jpg" alt="ذو قيمة" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-21%202.jpg" alt="Cavaro" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-21.jpg" alt="Assel" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-21%203.jpg" alt="Kayan Store" onclick="openImage(this)">
+    <img src="unnamed.jpg" alt="Akai Egypt" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-20%202.jpg" alt="قمرة" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-19.jpg" alt="هدنا" aria-hidden="true" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-20.jpg" alt="ذو قيمة" aria-hidden="true" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-21%202.jpg" alt="Cavaro" aria-hidden="true" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-21.jpg" alt="Assel" aria-hidden="true" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-21%203.jpg" alt="Kayan Store" aria-hidden="true" onclick="openImage(this)">
+    <img src="unnamed.jpg" alt="Akai Egypt" aria-hidden="true" onclick="openImage(this)">
+    <img src="photo_2026-12-04_02-45-20%202.jpg" alt="قمرة" aria-hidden="true" onclick="openImage(this)">
   </div>
 </div>
 </section>
@@ -357,9 +401,9 @@ function openImage(img){
   }
 
   // التنقل يبقى بين صور نفس القسم
-  const container = img.closest(".gallery, .case-img, .instagram-gallery");
-  images = container ? container.querySelectorAll("img") : [img];
-  currentIndex = [...images].indexOf(img);
+  const container = img.closest(".gallery, .case-img, .instagram-gallery, .works-track");
+  images = container ? container.querySelectorAll("img:not([aria-hidden])") : [img];
+  currentIndex = Math.max(0, [...images].findIndex(i => i.src === img.src));
 
   document.getElementById("lightbox").style.display = "flex";
   document.getElementById("lightbox-img").src = img.src;
