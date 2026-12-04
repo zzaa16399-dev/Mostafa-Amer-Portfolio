@@ -351,9 +351,15 @@ let startX = 0;
 let endX = 0;
 
 function openImage(img){
-  images = document.querySelectorAll(".instagram-gallery img");
+  // لو اتبعت رابط بدل الصورة نفسها، هات عنصر الصورة
+  if (typeof img === "string") {
+    img = [...document.querySelectorAll("img")].find(i => i.src === img);
+  }
 
-  currentIndex = Number(img.dataset.index);
+  // التنقل يبقى بين صور نفس القسم
+  const container = img.closest(".gallery, .case-img, .instagram-gallery");
+  images = container ? container.querySelectorAll("img") : [img];
+  currentIndex = [...images].indexOf(img);
 
   document.getElementById("lightbox").style.display = "flex";
   document.getElementById("lightbox-img").src = img.src;
